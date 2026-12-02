@@ -10,11 +10,17 @@
 
 </head>
 <style>
-  html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 8vh;
-  }
+  /* Firefox */
+html {
+  scroll-behavior: smooth;
+  scrollbar-color: #0284c7 #e0f2fe; /* cor da barra | cor do fundo */
+}
 
+
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0369a1; /* cor ao passar o mouse (sky-700) */
+}
   .mapa-vb-container,
   .mapa-vb-container * {
     box-sizing: border-box;
@@ -26,7 +32,7 @@
     width: 100%;
     max-width: 960px;
     margin: 0 auto;
-    border-radius: 16px;
+    border-radius: 16fontespx;
     overflow: hidden;
     box-shadow: 0 10px 28px rgba(15, 23, 42, 0.22);
     border: 1px solid rgba(226, 232, 240, 0.9);
@@ -60,7 +66,7 @@
     padding: 7px 12px;
     border-radius: 999px;
     font-size: 13px;
-    font-weight: 500;
+    font-weight: 500;fontes
     cursor: pointer;
     transition: background 0.2s ease, border-color 0.2s ease;
     -webkit-tap-highlight-color: transparent;
@@ -225,8 +231,11 @@
       font-size: 12px;
     }
   }
+ 
 </style>
-<body class="overflow-hidden">
+
+
+<body class="overflow-x-hidden "> 
 
     <header class="bg-sky-200 top-0  fixed flex justify-between items-center z-50 w-full h-[8vh] ">
         <!--icone-->
@@ -235,6 +244,7 @@
                 <img class="h-8 right-0  " src="img/waves.png" alt="icone de onda">
             </div>
         </a> 
+        
         <div class="menu group cursor-pointer  duration-75">
         <button class="rounded-md py-[1.4vh] mr-4">
                 <img class="p-1 h-12 " src="img/menu.png" alt="">
@@ -242,7 +252,7 @@
         </button>
 
         <!--sumario-->
-        <div class="sumario fixed right-0 grid translate-x-full duration-500 md:group-hover:translate-0 group-focus-within:translate-0 grid-cols-1 top-[8vh] bg-linear-to-b rounded-bl-2xl bg-blue-100/50 md:h-fit h-60 pt-1  pl-5 md:pl-2 w-30 md:w-40">
+        <div class="sumario fixed right-0 grid translate-x-full duration-500 md:group-hover:translate-0 group-focus-within:translate-0 grid-cols-1 top-[8vh] bg-linear-to-b rounded-bl-2xl bg-blue-100/50 md:h-fit h-60  pl-5 md:pl-2 w-30 md:w-40">
             
                 <a class="md:py-10 py-5 md:text-2xl flex font-bold md:hover:-translate-y-1 duration-100 decoration-blue-400  active:-translate-y-1 "         href="#"><span class="font-bolder text-blue-500 md:text-4xl decoration-0 text-2xl relative no-underline ">•</span><p class="top-1 relative">Inicio</p></a>
                 <a class="md:py-10 py-5 md:text-2xl flex font-bold md:hover:-translate-y-1 duration-100 decoration-blue-400  active:-translate-y-1 " href="#Section3"><span class="font-bolder text-blue-500 md:text-4xl decoration-0 text-2xl relative no-underline ">•</span><p class="top-1 relative">Sobre</p></a>
@@ -260,11 +270,10 @@
             <div class="relative overflow-hidden bg-linear-to-br from-blue-300 via-blue-400 to-blue-500 pt-10 h-full w-full flex flex-col items-center">
                 
                 <!-- Conteúdo com z-10 para ficar sempre acima das ondas -->
-                <div class="relative z-10 text-center">
-                    <h1 class="font-sans text-4xl md:text-7xl font-bold text-blue-900">Rio Vaza Barris</h1>
-                    <p class="font-sans font-bold text-blue-900 text-2xl md:text-4xl mt-2">Curso fluvial</p>
-                    <p class="text-blue-700 md:text-2xl mt-[2dvh]">O Rio Vaza-Barris um dos cursos d'água mais importantes e belos do Nordeste</p>
-                    
+                <div class="relative w-full z-10 grid text-center">
+                    <h1 class="font-sans text-4xl md:text-7xl font-extrabold text-blue-900">Rio Vaza Barris</h1>
+                    <p class="font-sans font-extrabold text-blue-900 text-2xl md:text-4xl mt-2">Curso fluvial</p>
+                    <p class="text-blue-700  text-center justify-self-center w-[75%] md:text-2xl text-sm  mt-4">preocupações a cerca das obras de macrodrenagem na Zona de Expansão de Aracaju </p>
                 </div>
 
                 <!-- Onda 1: Efeito translúcido no fundo -->
@@ -283,22 +292,22 @@
 
         <!--section 2-->
         <section id="section2" class="bg-linear-to-b from-blue-300 to-blue-400 h-[44dvh]">
-            <div class="h-[44dvh] w-full flex justify-center items-center"> 
+            <div class="h-[44dvh] w-full grid  justify-center items-center"> 
                     <a class="rounded-4xl bg-sky-50/40 hover:shadow-md hover:bg-sky-50/60 hover:-translate-y-2 duration-100" href="#Section3"><img src="img/SetaParaBaixo.png" alt="Seta para baixo"></a>
-                </div>
+                    
+                  </div>
         </section>
 
         
         <!--Section 3-->
-        <section id="Section3" class="h-[92vh] h-[92dvh] grid justify-center items-center bg-linear-to-b from-blue-400 to-blue-600">
+        <section id="Section3" class="h-[100vh] h-[100dvh] max-h-fit grid justify-center items-center bg-linear-to-b from-blue-400 to-blue-600">
             <div class="duration-75 bg-cyan-100 border-4 relative border-cyan-200/20 shadow-md shadow-blue-600 h-fit overflow-y-clip w-fit max-w-[75vw] md:px-10 px-5 py-4 rounded-2xl hover:h-fit hover:-translate-y-1 hover:shadow-2xl">
-                <h1 class="w-full font-extrabold text-2xl  md:text-3xl text-blue-700 mb-1">Oi mundo Lorem  </h1>
-                <p class="font-semibold text-xs md:w-[95%] md:text-xl  text-blue-900">Lorem ipsum dolor sit amet consectetur adipisicing elit. Necessitatibus dicta debitis rem fugiat cupiditate magnam dolore sunt. Voluptatibus veritatis ratione maxime laborum. Provident, quis excepturi dolore asperiores earum tenetur quas dolores dolorem nostrum quisquam in nesciunt ab consequuntur maiores recusandae.</p>
+                <h1 class="w-full font-extrabold text-xl  md:text-3xl text-blue-700 mb-1">A obra no Mosqueiro</h1>
+                <p class="font-semibold text-xs md:w-[95%] md:text-xl  text-blue-900">Iniciada em maio de 2024, a obra de macrodrenagem da região do Mosqueiro e da Areia Branca busca reduzir os alagamentos e melhorar a infraestrutura urbana. O projeto prevê um canal principal, 19 canais secundários e intervenções de saneamento e pavimentação, contudo causa preocupação em locais.</p>
                 <div class=" flex gap-x-2 right-0 bottom-0 mr-2.5">
                     
-                    <a class="cursor-pointer md:mx-1 hover:scale-105  text-indigo-600 font-semibold duration-100  text-sm md:text-xl underline underline-offset-3 decoration-2" href="">fontes</a>
-                    <a class="cursor-pointer md:mx-1 hover:scale-105  text-indigo-600 font-semibold duration-100  text-sm md:text-xl underline underline-offset-3 decoration-2" href="">fontes</a>
-                    <a class="cursor-pointer md:mx-1 hover:scale-105  text-indigo-600 font-semibold duration-100  text-sm md:text-xl underline underline-offset-3 decoration-2" href="">fontes</a>
+                    <a class="cursor-pointer mt-1 md:mx-1 md:hover:scale-105 active:scale-105 text-indigo-600 font-semibold duration-100  text-sm md:text-xl underline underline-offset-3 decoration-2" href="https://manguejornalismo.org/prefeitura-de-aracaju-aterra-mangue-e-ameaca-o-rio-vaza-barris-marisqueiras-pescadores-e-todo-o-ecossistema-do-manguezal-sao-os-principais-afetados/">mangejornalismo</a>
+                    <a class="cursor-pointer mt-1 md:mx-1 md:hover:scale-105 active:scale-105 text-indigo-600 font-semibold duration-100  text-sm md:text-xl underline underline-offset-3 decoration-2" href="https://programapeac.com.br/noticia/265.">programapeac</a>
 
                 </div>
             </div>
@@ -307,20 +316,20 @@
         <!--section 4-->
          
             <div  class="duration-75 bg-cyan-100 border-4 relative border-cyan-200/20 shadow-md shadow-blue-600 h-fit overflow-y-clip w-fit max-w-[75vw] md:px-10 px-5 py-4 rounded-2xl hover:h-fit hover:-translate-y-1 hover:shadow-2xl">
-                <h1 class="w-full font-extrabold text-2xl  md:text-3xl text-blue-700 mb-1">Oi mundo Lorem  </h1>
-                <p class="font-semibold text-xs md:w-[95%] md:text-xl  text-blue-900">Lorem ipsum dolor sit amet consectetur adipisicing elit. Necessitatibus dicta debitis rem fugiat cupiditate magnam dolore sunt. Voluptatibus veritatis ratione maxime laborum. Provident, quis excepturi dolore asperiores earum tenetur quas dolores dolorem nostrum quisquam in nesciunt ab consequuntur maiores recusandae.</p>
+                <h1 class="w-full font-extrabold text-xl  md:text-3xl text-blue-700 mb-1">Os impactos associados à execução da obra
+</h1>
+                <p class="font-semibold text-xs md:w-[95%] md:text-xl  text-blue-900">há supressão e aterramento de manguezal pela as obras, sendo o impacto mais bem documentado e a poluição da água causa perigo a biodiversidade e a bacia fluvial como todo.</p>
                 <div class=" flex gap-x-2 right-0 bottom-0 mr-2.5">
                     
-                    <a class="cursor-pointer md:mx-1 hover:scale-105  text-indigo-600 font-semibold duration-100 text-sm md:text-xl underline underline-offset-3 decoration-2" href="">fontes</a>
-                    <a class="cursor-pointer md:mx-1 hover:scale-105  text-indigo-600 font-semibold duration-100 text-sm md:text-xl underline underline-offset-3 decoration-2" href="">fontes</a>
-                    <a class="cursor-pointer md:mx-1 hover:scale-105  text-indigo-600 font-semibold duration-100 text-sm md:text-xl underline underline-offset-3 decoration-2" href="">fontes</a>
+                    <a class="cursor-pointer md:mx-1 md:hover:scale-105 active:scale-105 text-indigo-600 font-semibold duration-100 text-sm md:text-xl underline underline-offset-3 decoration-2" href="https://www.sergipense.com.br/moradores-protestam-contra-destruicao-de-mangues-e-construcao-de-dutos-de-esgoto-no-rio-vaza-barris">sergipense</a>
+                    <a class="cursor-pointer md:mx-1 md:hover:scale-105 active:scale-105 text-indigo-600 font-semibold duration-100 text-sm md:text-xl underline underline-offset-3 decoration-2" href="https://www.clicksergipe.com.br/esportes/1/93006/linda-brasil-denuncia-impactos-ambientais-das-obras-da-prefeitura-de-aracaju-na-zona-de-expansao.html">clicksergipe</a>
 
                 </div>
             </div>
             </section>
 
 
-            <section id="Section5" class="relative h-[92vh] h-[92dvh] bg-linear-to-b from-blue-600 to-blue-800">
+            <section id="Section5" class="relative h-[92vh] h-[92dvh] pt-[2vh] bg-linear-to-b from-blue-600 to-blue-800">
                 
                 <div class="mapa-vb-container">
                     <div class="mapa-vb-barra" id="barra-vaza-barris"></div>
