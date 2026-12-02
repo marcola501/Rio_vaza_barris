@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rio Vaza-Barris · Informação</title>
+<style>
+  /* Paleta equivalente ao Tailwind usado no index.html */
+  :root {
+    --sky-100: #e0f2fe;
+    --sky-200: #bae6fd;
+    --sky-300: #7dd3fc;
+    --sky-500: #0ea5e9;
+    --sky-600: #0284c7;
+    --cyan-100: #cffafe;
+    --cyan-200: #a5f3fc;
+    --blue-300: #93c5fd;
+    --blue-400: #60a5fa;
+    --blue-500: #3b82f6;
+    --blue-600: #2563eb;
+    --blue-700: #1d4ed8;
+    --blue-800: #1e40af;
+    --blue-900: #1e3a8a;
+    --slate-900: #0f172a;
+    --indigo-600: #4f46e5;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html {
+    scroll-behavior: smooth;
+    scrollbar-color: #0284c7 #e0f2fe;
+  }
+  body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--sky-100);
+    color: var(--blue-900);
+    overflow-x: hidden;
+  }
+
+  /* Cabeçalho fixo */
+  header.topo {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    height: 64px;
+    background: var(--sky-200);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 16px;
+    box-shadow: 0 2px 10px rgba(30, 64, 175, .15);
+  }
+  .logo {
+    display: flex; align-items: center; justify-content: center;
+    padding: 4px; border-radius: 6px;
+    background: linear-gradient(to bottom, var(--cyan-100), var(--sky-300));
+  }
+  .logo svg { width: 32px; height: 32px; display: block; }
+  .topo nav.links { display: flex; gap: 6px; }
+  .topo nav.links a {
+    color: var(--blue-900); font-weight: 700; text-decoration: none;
+    padding: 6px 12px; border-radius: 999px; font-size: .95rem;
+    transition: transform .1s, background .2s;
+  }
+  .topo nav.links a::before { content: "•"; color: var(--blue-500); margin-right: 6px; font-size: 1.2rem; vertical-align: -1px; }
+  .topo nav.links a:hover { background: rgba(255,255,255,.55); transform: translateY(-2px); }
+
+  /* Hero com ondas */
+  .hero {
+    position: relative; overflow: hidden;
+    margin-top: 64px;
+    min-height: 330px;
+    background: linear-gradient(to bottom right, var(--blue-300), var(--blue-400), var(--blue-500));
+    padding: 50px 20px 120px;
+    text-align: center;
+  }
+  .hero-conteudo { position: relative; z-index: 2; }
+  .hero h1 { font-size: clamp(2.2rem, 7vw, 4.5rem); font-weight: 800; color: var(--blue-900); line-height: 1.1; }
+  .hero .sub { font-size: clamp(1.3rem, 4vw, 2.2rem); font-weight: 800; color: var(--blue-900); margin-top: 8px; }
+  .hero .desc { max-width: 75%; margin: 16px auto 0; color: var(--blue-700); font-size: clamp(.95rem, 2.2vw, 1.4rem); }
+  .onda { position: absolute; bottom: 0; left: 0; width: 100%; pointer-events: none; display: block; }
+  .onda.o1 { height: clamp(100px, 14vw, 176px); }
+  .onda.o2 { height: clamp(60px, 9vw, 112px); }
+
+  /* Barra de pílulas (estilo da barra do mapa) */
+  .barra {
+    position: sticky; top: 64px; z-index: 40;
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 12px;
+    background: var(--slate-900);
+    overflow-x: auto; scrollbar-width: none;
+    justify-content: center;
+  }
+  .barra::-webkit-scrollbar { display: none; }
+  .barra a {
+    flex: 0 0 auto; white-space: nowrap; text-decoration: none;
+    border: 1px solid rgba(255,255,255,.18);
+    background: rgba(255,255,255,.08);
+    color: #f1f5f9;
+    padding: 7px 12px; border-radius: 999px;
+    font-size: 13px; font-weight: 500;
+    transition: background .2s, border-color .2s;
+  }
+  .barra a:hover { background: var(--sky-600); border-color: #38bdf8; color: #fff; }
+  .barra a.ativo { background: var(--sky-500); border-color: var(--sky-300); color: var(--slate-900); font-weight: 700; }
+  @media (max-width: 1100px) { .barra { justify-content: flex-start; } }
+
+  /* Corpo em degradê azul */
+  .corpo {
+    background: linear-gradient(to bottom, var(--blue-300), var(--blue-400) 20%, var(--blue-600) 60%, var(--blue-800));
+    padding: 56px 16px 80px;
+  }
+  .coluna { max-width: 820px; margin: 0 auto; display: grid; gap: 24px; }
+
+  .grupo {
+    margin-top: 28px;
+    font-size: .85rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--blue-900);
+  }
+  .grupo:first-child { margin-top: 0; }
+  .corpo .grupo.claro { color: var(--sky-100); }
+
+  .card {
+    position: relative;
+    background: var(--cyan-100);
+    border: 4px solid rgba(165, 243, 252, .2);
+    border-radius: 16px;
+    padding: 20px 24px;
+    box-shadow: 0 4px 6px -1px #2563eb, 0 2px 4px -2px #2563eb;
+    transition: transform .075s, box-shadow .15s;
+    scroll-margin-top: 140px;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 20px 25px -5px rgba(30,64,175,.55), 0 8px 10px -6px rgba(30,64,175,.55); }
+  .card .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--sky-500); color: #fff;
+    font-weight: 800; font-size: .85rem; margin-bottom: 8px;
+    border: 2px solid #fff;
+  }
+  .card h2 { font-size: clamp(1.2rem, 3vw, 1.875rem); font-weight: 800; color: var(--blue-700); line-height: 1.25; margin-bottom: 6px; }
+  .card p { font-size: clamp(.95rem, 2vw, 1.2rem); font-weight: 600; color: var(--blue-900); line-height: 1.65; }
+
+  @media (min-width: 768px) { .card { padding: 24px 40px; } }
+
+  /* Rodapé */
+  footer {
+    background: var(--blue-900); color: var(--sky-200);
+    text-align: center; padding: 26px 16px; font-size: .9rem; font-weight: 600;
+  }
+  footer a { color: var(--sky-300); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .card, .topo nav.links a { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <a class="logo" href="index.html" aria-label="Voltar ao início">
+    <svg viewBox="0 0 48 48" fill="none" stroke="#0369a1" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 16c5-5 9-5 14 0s9 5 14 0 9-5 12 0"/>
+      <path d="M4 26c5-5 9-5 14 0s9 5 14 0 9-5 12 0"/>
+      <path d="M4 36c5-5 9-5 14 0s9 5 14 0 9-5 12 0"/>
+    </svg>
+  </a>
+  <nav class="links" aria-label="Menu principal">
+    <a href="index.html">Início</a>
+    <a href="index.html#Section5">Mapa</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-conteudo">
+    <h1>Rio Vaza-Barris</h1>
+    <p class="sub">Informação e preservação</p>
+    <p class="desc">Macrodrenagem, manguezais e as comunidades que dependem do rio</p>
+  </div>
+  <svg class="onda o1" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="rgba(255,255,255,.2)" d="M0,160L60,170.7C120,181,240,203,360,192C480,181,600,139,720,138.7C840,139,960,181,1080,197.3C1200,213,1320,203,1380,197.3L1440,192L1440,320L0,320Z"/>
+  </svg>
+  <svg class="onda o2" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#93c5fd" d="M0,224L80,213.3C160,203,320,181,480,186.7C640,192,800,224,960,229.3C1120,235,1280,213,1360,202.7L1440,192L1440,320L0,320Z"/>
+  </svg>
+</section>
+
+<nav class="barra" id="barra" aria-label="Seções">
+  <a href="#s1">1</a><a href="#s2">2</a><a href="#s3">3</a><a href="#s4">4</a><a href="#s5">5</a>
+  <a href="#s6">6</a><a href="#s7">7</a><a href="#s8">8</a><a href="#s9">9</a><a href="#s10">10</a>
+  <a href="#s11">11</a><a href="#s12">12</a><a href="#s13">13</a><a href="#s14">14</a>
+</nav>
+
+<main class="corpo">
+  <div class="coluna">
+
+    <h3 class="grupo">O rio e os manguezais</h3>
+
+    <section class="card" id="s1">
+      <span class="num">1</span>
+      <h2>Conheça o Rio Vaza-Barris</h2>
+      <p>O Rio Vaza-Barris nasce na Bahia, percorre aproximadamente 450 km e atravessa os estados da Bahia e de Sergipe até desaguar no Oceano Atlântico. Sua bacia abriga manguezais, estuários e diversas espécies, além de sustentar comunidades que dependem da pesca e da mariscagem.</p>
+    </section>
+
+    <section class="card" id="s2">
+      <span class="num">2</span>
+      <h2>A importância dos manguezais</h2>
+      <p>Os manguezais são ecossistemas costeiros que servem de abrigo e reprodução para diversas espécies. Também protegem o litoral, contribuem para a qualidade ambiental e representam fonte de alimento e renda para pescadores e marisqueiras.</p>
+    </section>
+
+    <h3 class="grupo">A obra de macrodrenagem</h3>
+
+    <section class="card" id="s3">
+      <span class="num">3</span>
+      <h2>O que é macrodrenagem?</h2>
+      <p>É um conjunto de grandes estruturas construídas para facilitar o escoamento da água da chuva. Seu objetivo é reduzir alagamentos e melhorar a drenagem urbana, conduzindo grandes volumes de água por canais e outras estruturas.</p>
+    </section>
+
+    <section class="card" id="s4">
+      <span class="num">4</span>
+      <h2>A obra no Mosqueiro</h2>
+      <p>Iniciada em maio de 2024, a obra de macrodrenagem da região do Mosqueiro e da Areia Branca busca reduzir os alagamentos e melhorar a infraestrutura urbana. O projeto prevê um canal principal, 19 canais secundários e intervenções de saneamento e pavimentação.</p>
+    </section>
+
+    <section class="card" id="s5">
+      <span class="num">5</span>
+      <h2>Benefícios da obra</h2>
+      <p>A intervenção busca melhorar o escoamento das águas pluviais, reduzir alagamentos e proporcionar melhores condições de infraestrutura para os moradores. A implantação adequada do sistema de esgotamento sanitário também pode contribuir para a saúde pública e a preservação ambiental.</p>
+    </section>
+
+    <h3 class="grupo claro">Impactos e cuidados</h3>
+
+    <section class="card" id="s6">
+      <span class="num">6</span>
+      <h2>Impactos ambientais</h2>
+      <p>Obras de drenagem próximas a ambientes naturais exigem cuidados. Entre os possíveis impactos estão o transporte de poluentes e sedimentos para os rios, alterações na qualidade da água e danos à vegetação dos manguezais.</p>
+    </section>
+
+    <section class="card" id="s7">
+      <span class="num">7</span>
+      <h2>Impactos nas comunidades</h2>
+      <p>Pescadores e marisqueiras dependem diretamente dos recursos do Rio Vaza-Barris. Alterações na qualidade da água, na disponibilidade de espécies e no acesso aos manguezais podem prejudicar suas atividades, sua alimentação e sua geração de renda.</p>
+    </section>
+
+    <section class="card" id="s8">
+      <span class="num">8</span>
+      <h2>Saneamento e preservação</h2>
+      <p>A drenagem urbana precisa estar integrada ao saneamento básico. É fundamental garantir que os canais de águas pluviais não transportem esgoto sem tratamento, evitando a contaminação dos rios, lagoas e manguezais.</p>
+    </section>
+
+    <h3 class="grupo claro">Caminhos para a preservação</h3>
+
+    <section class="card" id="s9">
+      <span class="num">9</span>
+      <h2>Proteção dos manguezais</h2>
+      <p>Preservar os manguezais significa proteger a biodiversidade e as comunidades que dependem desses ambientes. É necessário evitar aterramentos, conservar a vegetação nativa e garantir o acesso das populações tradicionais às áreas de trabalho.</p>
+    </section>
+
+    <section class="card" id="s10">
+      <span class="num">10</span>
+      <h2>Soluções sustentáveis</h2>
+      <p>Pavimentos permeáveis, áreas verdes e bacias de retenção ajudam a absorver e controlar a água da chuva. Essas alternativas contribuem para reduzir o escoamento superficial e diminuir a pressão sobre os sistemas de drenagem.</p>
+    </section>
+
+    <section class="card" id="s11">
+      <span class="num">11</span>
+      <h2>Fiscalização e participação popular</h2>
+      <p>A fiscalização das obras, o monitoramento da qualidade da água e a participação dos moradores são fundamentais para garantir a proteção ambiental. Pescadores e marisqueiras também devem ser ouvidos nas decisões que afetam o território onde vivem e trabalham.</p>
+    </section>
+
+    <section class="card" id="s12">
+      <span class="num">12</span>
+      <h2>Conscientização ambiental</h2>
+      <p>Redes sociais, campanhas educativas e palestras podem aproximar a população das questões ambientais. Informar sobre o descarte correto do lixo e a preservação dos manguezais ajuda a fortalecer o cuidado coletivo com o Rio Vaza-Barris.</p>
+    </section>
+
+    <h3 class="grupo claro">O projeto</h3>
+
+    <section class="card" id="s13">
+      <span class="num">13</span>
+      <h2>Acompanhe e conheça o projeto</h2>
+      <p>A informação também é uma ferramenta de preservação. Por meio desta plataforma, buscamos reunir conteúdos, mapas e informações sobre o Rio Vaza-Barris, os impactos da macrodrenagem e as iniciativas voltadas à conservação da bacia.</p>
+    </section>
+
+    <section class="card" id="s14">
+      <span class="num">14</span>
+      <h2>Nosso objetivo</h2>
+      <p>Promover o conhecimento sobre o Rio Vaza-Barris, conscientizar a população sobre os desafios ambientais da região e incentivar a participação comunitária na construção de soluções que conciliem desenvolvimento urbano e preservação ambiental.</p>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  Rio Vaza-Barris · <a href="index.html">Voltar ao início</a>
+</footer>
+
+<script>
+  // Destaca na barra a seção que está na tela
+  const links = [...document.querySelectorAll('#barra a')];
+  const secoes = links.map(a => document.querySelector(a.getAttribute('href')));
+  const obs = new IntersectionObserver((entradas) => {
+    entradas.forEach(e => {
+      if (e.isIntersecting) {
+        const i = secoes.indexOf(e.target);
+        links.forEach(l => l.classList.remove('ativo'));
+        links[i].classList.add('ativo');
+        links[i].scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+      }
+    });
+  }, { rootMargin: '-35% 0px -55% 0px' });
+  secoes.forEach(s => s && obs.observe(s));
+</script>
+
+</body>
+</html>
